@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>ProfitLedger - Master Surgeon Pack</title>
     <link rel="stylesheet" href="{{ asset('css/calculator.css') }}">
 </head>
@@ -41,12 +42,15 @@
 
         <!-- Sales Column -->
         <div class="card delay-2">
-            <h2>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                Sales Tracker
-            </h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="margin-bottom: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Sales Tracker
+                </h2>
+                <button id="toggleFormBtn" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">+ Add New Sale</button>
+            </div>
             
-            <div class="add-sale-form">
+            <div class="add-sale-form" id="addSaleForm" style="display: none;">
                 <div class="form-row">
                     <div class="form-group">
                         <label>Status</label>
@@ -66,21 +70,33 @@
                     </div>
                 </div>
 
-                <div class="form-row form-currency-group">
-                    <label>Harga Beli / Modal (Total)</label>
-                    <div class="currency-inputs">
-                        <input type="number" id="buyBgl" placeholder="BGL" min="0">
-                        <input type="number" id="buyDl" placeholder="DL" min="0">
-                        <input type="number" id="buyWl" placeholder="WL" min="0">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Buy Rate (wl)</label>
+                        <input type="number" id="buyRate" placeholder="e.g. 105" step="0.1">
+                    </div>
+                    <div class="form-group form-currency-group" style="flex: 2;">
+                        <label>Harga Beli / Modal (Total)</label>
+                        <div class="currency-inputs">
+                            <input type="number" id="buyBgl" placeholder="BGL" min="0">
+                            <input type="number" id="buyDl" placeholder="DL" min="0">
+                            <input type="number" id="buyWl" placeholder="WL" min="0">
+                        </div>
                     </div>
                 </div>
 
-                <div class="form-row form-currency-group">
-                    <label>Terjual (Revenue) - Isi jika Status Sold</label>
-                    <div class="currency-inputs">
-                        <input type="number" id="sellBgl" placeholder="BGL" min="0">
-                        <input type="number" id="sellDl" placeholder="DL" min="0">
-                        <input type="number" id="sellWl" placeholder="WL" min="0">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Sell Rate (wl)</label>
+                        <input type="number" id="sellRate" placeholder="e.g. 115" step="0.1">
+                    </div>
+                    <div class="form-group form-currency-group" style="flex: 2;">
+                        <label>Terjual (Revenue)</label>
+                        <div class="currency-inputs">
+                            <input type="number" id="sellBgl" placeholder="BGL" min="0">
+                            <input type="number" id="sellDl" placeholder="DL" min="0">
+                            <input type="number" id="sellWl" placeholder="WL" min="0">
+                        </div>
                     </div>
                 </div>
 

@@ -23,8 +23,78 @@ function init() {
     document.getElementById('packInput').addEventListener('input', renderCalculator);
     document.getElementById('addSaleBtn').addEventListener('click', addSale);
     
+    const toggleFormBtn = document.getElementById('toggleFormBtn');
+    const addSaleForm = document.getElementById('addSaleForm');
+    
+    toggleFormBtn.addEventListener('click', () => {
+        if (addSaleForm.style.display === 'none') {
+            addSaleForm.style.display = 'flex';
+            toggleFormBtn.innerHTML = 'Close Form';
+            toggleFormBtn.style.backgroundColor = 'var(--border-color)';
+        } else {
+            addSaleForm.style.display = 'none';
+            toggleFormBtn.innerHTML = '+ Add New Sale';
+            toggleFormBtn.style.backgroundColor = 'var(--accent-blue)';
+            if (editId) {
+                editId = null;
+                document.getElementById('addSaleBtn').textContent = 'Save Record';
+                clearForm();
+            }
+        }
+    });
+    
+    // Sync Buy Section
+    document.getElementById('buyRate').addEventListener('input', function() {
+        const rate = parseFloat(this.value) || 0;
+        const pack = parseInt(document.getElementById('salePack').value) || 0;
+        const totalWl = Math.round(rate * pack);
+        if (this.value !== '') fillCurrencyInputs(totalWl, 'buyBgl', 'buyDl', 'buyWl');
+    });
+
+    const onBuyCurrencyChange = () => {
+        const totalWl = getWlFromInputs('buyBgl', 'buyDl', 'buyWl');
+        const pack = parseInt(document.getElementById('salePack').value) || 0;
+        if (pack > 0 && totalWl > 0) {
+            document.getElementById('buyRate').value = (totalWl / pack).toFixed(1);
+        } else {
+            document.getElementById('buyRate').value = '';
+        }
+    };
+    ['buyBgl', 'buyDl', 'buyWl'].forEach(id => {
+        document.getElementById(id).addEventListener('input', onBuyCurrencyChange);
+    });
+
+    // Sync Sell Section
+    document.getElementById('sellRate').addEventListener('input', function() {
+        const rate = parseFloat(this.value) || 0;
+        const pack = parseInt(document.getElementById('salePack').value) || 0;
+        const taxWl = getWlFromInputs(null, 'taxDl', 'taxWl');
+        const totalWl = Math.max(0, Math.round(rate * pack) - taxWl);
+        if (this.value !== '') fillCurrencyInputs(totalWl, 'sellBgl', 'sellDl', 'sellWl');
+    });
+
+    const onSellCurrencyChange = () => {
+        const totalWl = getWlFromInputs('sellBgl', 'sellDl', 'sellWl');
+        const taxWl = getWlFromInputs(null, 'taxDl', 'taxWl');
+        const pack = parseInt(document.getElementById('salePack').value) || 0;
+        if (pack > 0 && totalWl > 0) {
+            document.getElementById('sellRate').value = ((totalWl + taxWl) / pack).toFixed(1);
+        } else {
+            document.getElementById('sellRate').value = '';
+        }
+    };
+    ['sellBgl', 'sellDl', 'sellWl', 'taxDl', 'taxWl'].forEach(id => {
+        document.getElementById(id).addEventListener('input', onSellCurrencyChange);
+    });
+
+    // Also recalculate if pack size changes
+    document.getElementById('salePack').addEventListener('input', () => {
+        onBuyCurrencyChange();
+        onSellCurrencyChange();
+    });
+
     renderCalculator();
-    renderSales();
+    loadSales();
 }
 
 function renderCalculator() {
@@ -131,7 +201,7 @@ function fillCurrencyInputs(totalWl, bglId, dlId, wlId) {
 
 let editId = null;
 
-function addSale() {
+async function addSale() {
     const status = document.getElementById('saleStatus').value;
     const pack = parseInt(document.getElementById('salePack').value) || 0;
     const world = document.getElementById('saleWorld').value;
@@ -145,31 +215,61 @@ function addSale() {
         return;
     }
     
-    const newSale = {
-        id: editId ? editId : Date.now(),
+    const payload = {
         status,
         pack,
         world,
-        buyTotalWl,
-        sellTotalWl,
-        taxTotalWl
+        buy_total_wl: buyTotalWl,
+        sell_total_wl: sellTotalWl,
+        tax_total_wl: taxTotalWl
     };
+
+    const btn = document.getElementById('addSaleBtn');
+    btn.disabled = true;
     
-    if (editId) {
-        const index = salesData.findIndex(s => s.id === editId);
-        if (index !== -1) salesData[index] = newSale;
-        editId = null;
-        document.getElementById('addSaleBtn').textContent = 'Save Record';
-    } else {
-        salesData.push(newSale);
+    try {
+        if (editId) {
+            await fetch(`/sales/${editId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            editId = null;
+            document.getElementById('addSaleBtn').textContent = 'Save Record';
+            
+            const addSaleForm = document.getElementById('addSaleForm');
+            const toggleFormBtn = document.getElementById('toggleFormBtn');
+            addSaleForm.style.display = 'none';
+            toggleFormBtn.innerHTML = '+ Add New Sale';
+            toggleFormBtn.style.backgroundColor = 'var(--accent-blue)';
+        } else {
+            await fetch('/sales', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(payload)
+            });
+        }
+        
+        await loadSales();
+        clearForm();
+    } catch (e) {
+        console.error(e);
+        alert("Error saving data");
+    } finally {
+        btn.disabled = false;
     }
-    
-    saveSales();
-    renderSales();
-    
-    // Clear inputs
+}
+
+function clearForm() {
     document.getElementById('saleWorld').value = '';
-    ['buyBgl', 'buyDl', 'buyWl', 'sellBgl', 'sellDl', 'sellWl', 'taxDl', 'taxWl'].forEach(id => {
+    ['buyBgl', 'buyDl', 'buyWl', 'sellBgl', 'sellDl', 'sellWl', 'taxDl', 'taxWl', 'buyRate', 'sellRate'].forEach(id => {
         const el = document.getElementById(id);
         if(el) el.value = '';
     });
@@ -189,20 +289,88 @@ function editSale(id) {
     fillCurrencyInputs(sale.sellTotalWl, 'sellBgl', 'sellDl', 'sellWl');
     fillCurrencyInputs(sale.taxTotalWl, null, 'taxDl', 'taxWl');
 
+    const buyRate = sale.buyTotalWl > 0 ? (sale.buyTotalWl / sale.pack).toFixed(1) : '';
+    document.getElementById('buyRate').value = buyRate;
+
+    let sellRate = '';
+    if (sale.sellTotalWl > 0) {
+        sellRate = ((sale.sellTotalWl + sale.taxTotalWl) / sale.pack).toFixed(1);
+    }
+    document.getElementById('sellRate').value = sellRate;
+
+    const addSaleForm = document.getElementById('addSaleForm');
+    const toggleFormBtn = document.getElementById('toggleFormBtn');
+    addSaleForm.style.display = 'flex';
+    toggleFormBtn.innerHTML = 'Close Form';
+    toggleFormBtn.style.backgroundColor = 'var(--border-color)';
+
     document.getElementById('addSaleBtn').textContent = 'Update Record';
     document.querySelector('.add-sale-form').scrollIntoView({ behavior: 'smooth' });
 }
 
-function deleteSale(id) {
+async function deleteSale(id) {
     if(confirm("Are you sure you want to delete this record?")) {
-        salesData = salesData.filter(s => s.id !== id);
-        saveSales();
-        renderSales();
+        try {
+            await fetch(`/sales/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                }
+            });
+            await loadSales();
+        } catch (e) {
+            console.error(e);
+            alert("Error deleting record");
+        }
     }
 }
 
-function saveSales() {
-    localStorage.setItem('profitLedgerSales', JSON.stringify(salesData));
+async function loadSales() {
+    try {
+        const response = await fetch('/sales');
+        const dbSales = await response.json();
+        
+        const localSaved = localStorage.getItem('profitLedgerSales');
+        if (localSaved && dbSales.length === 0) {
+            const localData = JSON.parse(localSaved);
+            if (localData.length > 0) {
+                console.log("Migrating local data to database...");
+                for (let sale of localData) {
+                    await fetch('/sales', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        },
+                        body: JSON.stringify({
+                            status: sale.status,
+                            pack: sale.pack,
+                            world: sale.world,
+                            buy_total_wl: sale.buyTotalWl || 0,
+                            sell_total_wl: sale.sellTotalWl || 0,
+                            tax_total_wl: sale.taxTotalWl || 0
+                        })
+                    });
+                }
+                localStorage.removeItem('profitLedgerSales');
+                return loadSales(); // reload after migration
+            }
+        }
+        
+        salesData = dbSales.map(s => ({
+            id: s.id,
+            status: s.status,
+            pack: s.pack,
+            world: s.world,
+            buyTotalWl: s.buy_total_wl,
+            sellTotalWl: s.sell_total_wl,
+            taxTotalWl: s.tax_total_wl
+        }));
+        
+        renderSales();
+    } catch (e) {
+        console.error("Failed to load sales", e);
+    }
 }
 
 function renderSales() {
@@ -255,7 +423,7 @@ function renderSales() {
             <td>${formatCurrency(buyWl)}</td>
             <td>${sale.status === 'Sold' ? formatCurrency(sellWl) : '-'}</td>
             <td><strong>${sale.status === 'Sold' ? sellRate : '-'}</strong></td>
-            <td>${taxWl > 0 ? formatCurrency(taxWl) : '-'}</td>
+            <td>${sale.status === 'Sold' && taxWl > 0 ? formatCurrency(taxWl) : '-'}</td>
             <td class="${profitClass}">${sale.status === 'Sold' ? formatCurrency(profitWl) : '-'}</td>
             <td>
                 <button class="btn btn-edit" onclick="editSale(${sale.id})">Edit</button>
