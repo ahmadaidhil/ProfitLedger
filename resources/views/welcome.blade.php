@@ -14,18 +14,21 @@
     </header>
 
     <div class="container">
-        <!-- Calculator Column -->
-        <div class="card delay-1">
-            <h2>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 8h16"/><path d="M8 4v4"/><path d="M12 12v4"/><path d="M16 12v4"/></svg>
-                Pack Calculator
-            </h2>
-            <div class="form-group">
-                <label for="packInput">Jumlah Pack (Total Packs)</label>
-                <input type="number" id="packInput" value="500" min="0">
-            </div>
+        <!-- Left Column -->
+        <div class="left-column" style="display: flex; flex-direction: column; gap: 2rem;">
             
-            <table class="calc-table">
+            <!-- Calculator Card -->
+            <div class="card delay-1">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 8h16"/><path d="M8 4v4"/><path d="M12 12v4"/><path d="M16 12v4"/></svg>
+                    Pack Calculator
+                </h2>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label>Jumlah Pack (Total Packs)</label>
+                    <input type="number" id="packInput" value="500" min="1">
+                </div>
+                
+                <table class="calc-table">
                 <thead>
                     <tr>
                         <th>Item</th>
@@ -38,10 +41,37 @@
                     <!-- Populated by JS -->
                 </tbody>
             </table>
+            </div>
+            
         </div>
 
-        <!-- Sales Column -->
-        <div class="card delay-2">
+        <!-- Right Column -->
+        <div class="right-column" style="display: flex; flex-direction: column; gap: 2rem;">
+            
+            <!-- Kalkulator Harga Card -->
+            <div class="card delay-1">
+                <h2 style="margin-bottom: 1.5rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                    Kalkulator Harga
+                </h2>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Harga Pack / Jumlah</label>
+                        <input type="number" id="calcInput1" placeholder="Misal: 500" step="any">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Rate Harga per Pack</label>
+                        <input type="number" id="calcInput2" placeholder="Misal: 105" step="any">
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Hasil Perkalian:</span>
+                    <strong id="calcResult" style="color: var(--accent-blue); font-size: 1.25rem;">-</strong>
+                </div>
+            </div>
+
+            <!-- Sales Column -->
+            <div class="card delay-2">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                 <h2 style="margin-bottom: 0;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>

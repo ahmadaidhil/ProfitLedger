@@ -87,6 +87,22 @@ function init() {
         document.getElementById(id).addEventListener('input', onSellCurrencyChange);
     });
 
+    // Kalkulator Harga Custom
+    const updateCustomCalc = () => {
+        const val1 = parseFloat(document.getElementById('calcInput1').value) || 0;
+        const val2 = parseFloat(document.getElementById('calcInput2').value) || 0;
+        
+        if (val1 > 0 && val2 > 0) {
+            const result = Math.round(val1 * val2);
+            document.getElementById('calcResult').textContent = formatCurrency(result);
+        } else {
+            document.getElementById('calcResult').textContent = '-';
+        }
+    };
+    
+    document.getElementById('calcInput1').addEventListener('input', updateCustomCalc);
+    document.getElementById('calcInput2').addEventListener('input', updateCustomCalc);
+
     // Also recalculate if pack size changes
     document.getElementById('salePack').addEventListener('input', () => {
         onBuyCurrencyChange();
