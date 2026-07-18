@@ -447,6 +447,28 @@ function renderSales() {
         `;
         tbody.appendChild(tr);
     });
+
+    // Calculate totals
+    let totalBuy = 0, totalSell = 0, totalTaxSum = 0;
+    salesData.forEach(sale => {
+        totalBuy += sale.buyTotalWl || 0;
+        if (sale.status === 'Sold') {
+            totalSell += sale.sellTotalWl || 0;
+            totalTaxSum += sale.taxTotalWl || 0;
+        }
+    });
+    const totalProfitWl = totalSell - totalBuy;
+
+    document.getElementById('totalTax').textContent = totalTaxSum > 0 ? formatCurrency(totalTaxSum) : '-';
+
+    const totalProfitEl = document.getElementById('totalProfit');
+    if (totalBuy > 0 || totalSell > 0) {
+        totalProfitEl.textContent = formatCurrency(totalProfitWl);
+        totalProfitEl.className = totalProfitWl > 0 ? 'profit-positive' : (totalProfitWl < 0 ? 'profit-negative' : '');
+    } else {
+        totalProfitEl.textContent = '-';
+        totalProfitEl.className = '';
+    }
 }
 
 document.addEventListener('DOMContentLoaded', init);

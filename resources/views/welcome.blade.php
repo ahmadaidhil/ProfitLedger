@@ -163,6 +163,18 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Total Profit Summary -->
+            <div id="profitSummary" style="display: flex; justify-content: flex-end; gap: 2rem; margin-top: 1rem; padding: 1rem 1.25rem; background: var(--bg-hover); border-radius: 10px; border: 1px solid var(--border-color);">
+                <div style="text-align: right;">
+                    <span style="color: var(--text-secondary); font-size: 0.8rem; display: block;">Total Tax</span>
+                    <strong id="totalTax" style="font-size: 1.05rem;">-</strong>
+                </div>
+                <div style="text-align: right; border-left: 2px solid var(--border-color); padding-left: 2rem;">
+                    <span style="color: var(--text-secondary); font-size: 0.8rem; display: block;">Total Profit</span>
+                    <strong id="totalProfit" style="font-size: 1.15rem;">-</strong>
+                </div>
+            </div>
         </div>
         </div>
     </div>
