@@ -15,7 +15,7 @@
 
     <div class="container">
         <!-- Left Column -->
-        <div class="left-column" style="display: flex; flex-direction: column; gap: 2rem;">
+        <div class="left-column">
             
             <!-- Calculator Card -->
             <div class="card delay-1">
@@ -24,7 +24,7 @@
                     Pack Calculator
                 </h2>
                 <div class="form-group" style="margin-bottom: 1.5rem;">
-                    <label>Jumlah Pack (Total Packs)</label>
+                    <label>Total Packs</label>
                     <input type="number" id="packInput" value="500" min="1">
                 </div>
                 
@@ -32,9 +32,8 @@
                 <thead>
                     <tr>
                         <th>Item</th>
-                        <th>Per Pack</th>
-                        <th>Total</th>
-                        <th>Type</th>
+                        <th style="text-align: right">Per Pack</th>
+                        <th style="text-align: right">Total</th>
                     </tr>
                 </thead>
                 <tbody id="calcBody">
@@ -46,26 +45,26 @@
         </div>
 
         <!-- Right Column -->
-        <div class="right-column" style="display: flex; flex-direction: column; gap: 2rem;">
+        <div class="right-column">
             
             <!-- Kalkulator Harga Card -->
             <div class="card delay-1">
                 <h2 style="margin-bottom: 1.5rem;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
-                    Kalkulator Harga
+                    Price Calculator
                 </h2>
                 <div class="form-row">
                     <div class="form-group" style="flex: 1;">
-                        <label>Harga Pack / Jumlah</label>
-                        <input type="number" id="calcInput1" placeholder="Misal: 500" step="any">
+                        <label>Amount / Quantity</label>
+                        <input type="number" id="calcInput1" placeholder="e.g., 500" step="any">
                     </div>
                     <div class="form-group" style="flex: 1;">
-                        <label>Rate Harga per Pack</label>
-                        <input type="number" id="calcInput2" placeholder="Misal: 105" step="any">
+                        <label>Rate per Pack</label>
+                        <input type="number" id="calcInput2" placeholder="e.g., 105" step="any">
                     </div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
-                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Hasil Perkalian:</span>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Calculation Result:</span>
                     <strong id="calcResult" style="color: var(--accent-blue); font-size: 1.25rem;">-</strong>
                 </div>
             </div>
@@ -100,14 +99,15 @@
                     </div>
                 </div>
 
+                <!-- Buy Price -->
                 <div class="form-row">
                     <div class="form-group" style="flex: 1;">
                         <label>Buy Rate (wl)</label>
-                        <input type="number" id="buyRate" placeholder="e.g. 105" step="0.1">
+                        <input type="number" id="buyRate" placeholder="Rate" step="0.1">
                     </div>
-                    <div class="form-group form-currency-group" style="flex: 2;">
-                        <label>Harga Beli / Modal (Total)</label>
-                        <div class="currency-inputs">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Buy Price (Capital)</label>
+                        <div class="currency-group">
                             <input type="number" id="buyBgl" placeholder="BGL" min="0">
                             <input type="number" id="buyDl" placeholder="DL" min="0">
                             <input type="number" id="buyWl" placeholder="WL" min="0">
@@ -115,14 +115,15 @@
                     </div>
                 </div>
 
+                <!-- Sold & Tax -->
                 <div class="form-row">
                     <div class="form-group" style="flex: 1;">
                         <label>Sell Rate (wl)</label>
-                        <input type="number" id="sellRate" placeholder="e.g. 115" step="0.1">
+                        <input type="number" id="sellRate" placeholder="Rate" step="0.1">
                     </div>
-                    <div class="form-group form-currency-group" style="flex: 2;">
-                        <label>Terjual (Revenue)</label>
-                        <div class="currency-inputs">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Sold For</label>
+                        <div class="currency-group">
                             <input type="number" id="sellBgl" placeholder="BGL" min="0">
                             <input type="number" id="sellDl" placeholder="DL" min="0">
                             <input type="number" id="sellWl" placeholder="WL" min="0">
@@ -131,7 +132,7 @@
                 </div>
 
                 <div class="form-row form-currency-group">
-                    <label>Tax GS (Opsional)</label>
+                    <label>Tax GS (Optional)</label>
                     <div class="currency-inputs tax-inputs">
                         <input type="number" id="taxDl" placeholder="DL" min="0">
                         <input type="number" id="taxWl" placeholder="WL" min="0">
@@ -149,8 +150,8 @@
                             <th>Pack</th>
                             <th>World</th>
                             <th>Buy Rate (wl)</th>
-                            <th>Harga Beli</th>
-                            <th>Terjual</th>
+                            <th>Buy Price</th>
+                            <th>Sold For</th>
                             <th>Sell Rate (wl)</th>
                             <th>Tax GS</th>
                             <th>Profit</th>
@@ -162,6 +163,7 @@
                     </tbody>
                 </table>
             </div>
+        </div>
         </div>
     </div>
 

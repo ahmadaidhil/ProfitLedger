@@ -129,9 +129,8 @@ function renderCalculator() {
         
         tr.innerHTML = `
             <td>${item.name}</td>
-            <td>${item.count}</td>
-            <td>${totalItem.toLocaleString()}</td>
-            <td>${item.type}</td>
+            <td style="text-align: right">${item.count}</td>
+            <td style="text-align: right">${totalItem.toLocaleString()}</td>
         `;
         tbody.appendChild(tr);
     });
@@ -142,9 +141,9 @@ function renderCalculator() {
     const toolsRow = document.createElement('tr');
     toolsRow.classList.add('total-row');
     toolsRow.innerHTML = `
-        <td colspan="2" style="text-align: right">Total Tools</td>
-        <td>${totalTools.toLocaleString()}</td>
+        <td style="text-align: right; font-weight: 600;">Total Tools</td>
         <td></td>
+        <td style="text-align: right">${totalTools.toLocaleString()}</td>
     `;
     tbody.appendChild(toolsRow);
     
@@ -152,9 +151,9 @@ function renderCalculator() {
     const gemsRow = document.createElement('tr');
     gemsRow.classList.add('gems-row');
     gemsRow.innerHTML = `
-        <td colspan="2" style="text-align: right; color: #fff;">💎 Total Gems Cost</td>
-        <td>${totalGems.toLocaleString()}</td>
+        <td style="text-align: right; color: #fff;">💎 Total Gems Cost</td>
         <td></td>
+        <td style="text-align: right">${totalGems.toLocaleString()}</td>
     `;
     tbody.appendChild(gemsRow);
 }
