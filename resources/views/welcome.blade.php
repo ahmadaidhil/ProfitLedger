@@ -146,16 +146,16 @@
                 <table class="sales-table">
                     <thead>
                         <tr>
-                            <th>Status</th>
-                            <th>Pack</th>
-                            <th>World</th>
-                            <th>Buy Rate (wl)</th>
-                            <th>Buy Price</th>
-                            <th>Sold For</th>
-                            <th>Sell Rate (wl)</th>
-                            <th>Tax GS</th>
-                            <th>Profit</th>
-                            <th>Action</th>
+                            <th style="text-align: center">Status</th>
+                            <th style="text-align: center">Pack</th>
+                            <th style="text-align: center">World</th>
+                            <th style="text-align: right">Buy Rate (wl)</th>
+                            <th style="text-align: right">Buy Price</th>
+                            <th style="text-align: right">Sold For</th>
+                            <th style="text-align: right">Sell Rate (wl)</th>
+                            <th style="text-align: center">Tax GS</th>
+                            <th style="text-align: right">Profit</th>
+                            <th style="text-align: center">Action</th>
                         </tr>
                     </thead>
                     <tbody id="salesBody">

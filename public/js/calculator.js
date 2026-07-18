@@ -431,16 +431,16 @@ function renderSales() {
         }
         
         tr.innerHTML = `
-            <td>${statusBadge}</td>
-            <td>${sale.pack}</td>
-            <td>${sale.world}</td>
-            <td>${buyRate}</td>
-            <td>${formatCurrency(buyWl)}</td>
-            <td>${sale.status === 'Sold' ? formatCurrency(sellWl) : '-'}</td>
-            <td><strong>${sale.status === 'Sold' ? sellRate : '-'}</strong></td>
-            <td>${sale.status === 'Sold' && taxWl > 0 ? formatCurrency(taxWl) : '-'}</td>
-            <td class="${profitClass}">${sale.status === 'Sold' ? formatCurrency(profitWl) : '-'}</td>
-            <td>
+            <td style="text-align: center">${statusBadge}</td>
+            <td style="text-align: center">${sale.pack}</td>
+            <td style="text-align: center">${sale.world}</td>
+            <td style="text-align: right">${buyRate}</td>
+            <td style="text-align: right">${formatCurrency(buyWl)}</td>
+            <td style="text-align: right">${sale.status === 'Sold' ? formatCurrency(sellWl) : '-'}</td>
+            <td style="text-align: right"><strong>${sale.status === 'Sold' ? sellRate : '-'}</strong></td>
+            <td style="text-align: center">${sale.status === 'Sold' && taxWl > 0 ? formatCurrency(taxWl) : '-'}</td>
+            <td style="text-align: right" class="${profitClass}">${sale.status === 'Sold' ? formatCurrency(profitWl) : '-'}</td>
+            <td style="text-align: center">
                 <button class="btn btn-edit" onclick="editSale(${sale.id})">Edit</button>
                 <button class="btn btn-danger" onclick="deleteSale(${sale.id})">Delete</button>
             </td>
